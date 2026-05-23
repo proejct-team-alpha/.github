@@ -1,0 +1,74 @@
+name: 🐛 버그 리포트
+description: HMS에서 발견한 버그 보고
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 버그 요약
+      description: 무엇이 잘못되었는지 한두 문장으로
+      placeholder: 예약 페이지에서 시간 선택 후 제출하면 500 에러
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 재현 절차
+      description: 1, 2, 3 형식으로 단계별로
+      placeholder: |
+        1. /reservation/non-member 접속
+        2. 진료과 선택
+        3. 의사 선택
+        4. 시간 슬롯 선택 후 제출
+        5. 500 에러 발생
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 동작
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 동작
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: 영향받는 ROLE
+      multiple: true
+      options:
+        - 비회원 (Anonymous)
+        - ADMIN
+        - STAFF
+        - DOCTOR
+        - NURSE
+        - ITEM_MANAGER
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 환경
+      options:
+        - 로컬 개발 (H2)
+        - 로컬 개발 (MySQL)
+        - 운영 (MySQL)
+        - Railway 데모
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 로그·스택트레이스
+      render: shell
