@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📝 책임개발자 기술 블로그
+    url: https://mg-tech-archive.inblog.io/
+    about: 설계 회고·튜토리얼은 블로그에서 다룹니다.
+  - name: 📂 메인 애플리케이션 (hms 레포)
+    url: https://github.com/proejct-team-alpha/hms
+    about: 코드 관련 이슈는 hms 레포에 작성해주세요.
